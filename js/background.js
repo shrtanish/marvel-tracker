@@ -29,18 +29,7 @@
         ctx.shadowColor=ctx.fillStyle;ctx.shadowBlur=7;
         ctx.beginPath();ctx.arc(px,py,.6+(i%3)*.45,0,Math.PI*2);ctx.fill();
       }
-      if(active){
-        for(let i=0;i<8;i++){
-          ctx.beginPath();
-          for(let k=0;k<=48;k++){
-            const u=k/48, angle=t*1.1+i*.785+u*2.8, radius=9+u*75;
-            const px=x*w+Math.cos(angle)*radius,py=y*h+Math.sin(angle)*radius*.7;
-            if(k===0)ctx.moveTo(px,py);else ctx.lineTo(px,py);
-          }
-          ctx.strokeStyle=colors[i%colors.length];ctx.shadowColor=ctx.strokeStyle;
-          ctx.shadowBlur=9;ctx.globalAlpha=.24;ctx.lineWidth=1.1;ctx.stroke();
-        }
-      }
+
     }
     ctx.shadowBlur=0;ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';
     if(!motion.matches&&!document.hidden)frame=requestAnimationFrame(draw);
