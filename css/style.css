@@ -35,27 +35,40 @@ button { cursor: pointer; }
 .brand { font-weight: 900; letter-spacing: 3px; font-size: 22px; text-decoration: none; white-space: nowrap; justify-self: start; }
 .brand span { background: #fff; color: var(--red); padding: 0 8px; margin-left: 8px; border-radius: 3px; }
 
-/* the countdown sits in a dark-green "Doom" panel inside the red bar */
+/* Doomsday: dark metal, restrained emerald and gold, segmented clock. */
 .doom {
-  text-align: center; color: #fff; line-height: 1; position: relative; overflow: hidden;
-  padding: 7px 22px 6px; border-radius: 10px;
-  background: radial-gradient(ellipse at 50% 120%, rgba(150,255,90,.28), transparent 65%), linear-gradient(180deg, #04130a, #0d3a1b);
-  border: 1px solid rgba(170,255,120,.5);
-  box-shadow: 0 0 0 1px rgba(0,0,0,.35), 0 0 22px rgba(120,255,80,.38), inset 0 0 18px rgba(120,255,80,.14);
+  text-align: center; color: #f1ffe9; line-height: 1; position: relative; overflow: hidden;
+  isolation: isolate; min-width: 0; padding: 6px 14px 7px; border-radius: 8px;
+  background: radial-gradient(ellipse at 50% 0%, #254b35 0%, transparent 75%), linear-gradient(160deg, #101b17, #080e0c);
+  border: 1px solid #8b9160;
+  box-shadow: 0 3px 12px #0005, inset 0 1px 0 #d9e7aa26;
 }
-.doom::after {   /* a slow glint of green light across the panel */
-  content: ""; position: absolute; top: 0; bottom: 0; width: 38%; left: -45%;
-  background: linear-gradient(100deg, transparent, rgba(190,255,140,.22), transparent);
-  animation: glint 6s ease-in-out infinite;
+.doom::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: -1;
+  background: linear-gradient(110deg, transparent 35%, #b6f7a012 50%, transparent 65%);
+  background-size: 250% 100%; animation: doom-sweep 9s ease-in-out infinite;
 }
-@keyframes glint { 0%, 55% { left: -45%; } 100% { left: 115%; } }
-.doom-title { font-size: 11px; font-weight: 700; letter-spacing: 3px; margin-bottom: 4px; color: #c8ff8f; text-shadow: 0 0 10px rgba(140,255,80,.9); }
-.doom-units { display: flex; justify-content: center; align-items: flex-start; gap: 6px; position: relative; z-index: 1; }
-.doom-units div { display: flex; flex-direction: column; align-items: center; min-width: 50px; }
-.doom-units b { font-size: 26px; font-weight: 600; letter-spacing: 2px; font-variant-numeric: tabular-nums; text-shadow: 0 0 12px rgba(150,255,90,.75); }
-.doom-units span { font-size: 7.5px; font-weight: 700; letter-spacing: 1.5px; margin-top: 3px; color: #b6f27a; }
-.doom-units i { font-size: 22px; font-weight: 600; font-style: normal; line-height: 26px; color: #8fe84f; text-shadow: 0 0 10px rgba(140,255,80,.8); }
+@keyframes doom-sweep { 0%, 25% { background-position: 100% 0; } 75%, 100% { background-position: 0 0; } }
+.doom-title {
+  display: flex; align-items: center; justify-content: center; gap: 9px;
+  font-size: 10px; font-weight: 800; letter-spacing: 2.4px; margin-bottom: 5px; color: #d8e8a6;
+}
+.doom-title::before, .doom-title::after {
+  content: ""; width: 20px; height: 1px; background: linear-gradient(90deg, transparent, #a7b77a);
+}
+.doom-title::after { transform: rotate(180deg); }
+.doom-units { display: flex; justify-content: center; align-items: stretch; gap: 5px; position: relative; }
+.doom-units div {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  min-width: 48px; padding: 3px 5px 4px; border-radius: 4px;
+  background: linear-gradient(180deg, #ffffff0c, #00000035); border: 1px solid #b4d9a326;
+}
+.doom-units b { font-size: 23px; font-weight: 750; letter-spacing: 1px; font-variant-numeric: tabular-nums; }
+.doom-units span { font-size: 7px; font-weight: 700; letter-spacing: .8px; margin-top: 3px; color: #b4c7ae; }
+.doom-units i { display: none; }
+.doom-units div:last-child b { color: #d8e8a6; }
 .doom.live .doom-units { display: none; }
+.doom.live .doom-title { margin: 9px 0; font-size: 13px; }
 
 .hright { justify-self: end; display: flex; align-items: center; gap: 10px; }
 .acct { display: flex; align-items: center; gap: 10px; }
@@ -385,9 +398,9 @@ dialog::backdrop { background: #000a; }
   #userMenu summary { max-width: 130px; }
   .top { grid-template-columns: 1fr auto; padding: 8px 16px; row-gap: 6px; }
   .doom { grid-column: 1 / -1; grid-row: 2; }
-  .doom { padding: 6px 12px 5px; }
+  .doom { padding: 5px 10px; }
   .doom-units b { font-size: 20px; }
-  .doom-units div { min-width: 40px; }
+  .doom-units div { min-width: 40px; padding: 2px 4px 3px; }
   .brand { font-size: 18px; letter-spacing: 2px; }
   .menu summary { padding: 6px 12px; font-size: 13px; }
   .tabs a { padding: 12px 14px; }
@@ -404,6 +417,9 @@ dialog::backdrop { background: #000a; }
   .controls { width: 100%; }
 }
 @media (max-width: 420px) {
+  .doom-units { gap: 4px; }
+  .doom-units div { min-width: 0; flex: 1; }
+  .doom-title { letter-spacing: 1.5px; }
   .brand { font-size: 15px; letter-spacing: 1px; }
   .top { padding: 8px 12px 0; }
   .hbtn { padding: 5px 9px; font-size: 12px; }
