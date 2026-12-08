@@ -17,26 +17,32 @@
     if (!ctx || mode !== 'multiverse' || !w || !h) return;
     const t = motion.matches ? 0 : (now-start)/1000;
     x += ((active?mx:.55)-x)*.065; y += ((active?my:.42)-y)*.065;
-    const cx = w*.55, cy = h*.42;
     ctx.clearRect(0,0,w,h);
-    ctx.globalCompositeOperation = 'screen';
-    for(let i=0;i<58;i++){
-      const a=i*2.39996, phase=t*.18+i*.31, reach=Math.hypot(w,h)*.72;
-      ctx.beginPath();
-      for(let j=0;j<=32;j++){
-        const u=j/32, r=12+u*reach, angle=a+Math.sin(u*5+phase)*.19+(1-u)*.6;
-        const px=cx+Math.cos(angle)*r, py=cy+Math.sin(angle)*r*.68;
-        const dx=px-x*w, dy=py-y*h, influence=active&&!motion.matches?Math.exp(-(dx*dx+dy*dy)/18000)*.85:0;
-        const xx=x*w+dx*Math.cos(influence)-dy*Math.sin(influence), yy=y*h+dx*Math.sin(influence)+dy*Math.cos(influence);
-        if(j===0)ctx.moveTo(xx,yy);else ctx.lineTo(xx,yy);
+    ctx.globalCompositeOperation='screen';
+    if(!motion.matches){
+      for(let i=0;i<65;i++){
+        const u=(t*(.025+(i%7)*.004)+i*.618033)%1;
+        const px=w*u, spread=Math.abs(u-.48);
+        const py=h*(.46+Math.sin(u*9+i*2.4+t*.3)*spread*.48);
+        const alpha=Math.sin(u*Math.PI)*(.12+(i%4)*.055);
+        ctx.globalAlpha=alpha;ctx.fillStyle=colors[i%colors.length];
+        ctx.shadowColor=ctx.fillStyle;ctx.shadowBlur=7;
+        ctx.beginPath();ctx.arc(px,py,.6+(i%3)*.45,0,Math.PI*2);ctx.fill();
       }
-      ctx.strokeStyle=colors[i%colors.length];ctx.globalAlpha=.13+(i%5)*.055;ctx.lineWidth=1+(i%4)*1.3;ctx.stroke();
+      if(active){
+        for(let i=0;i<8;i++){
+          ctx.beginPath();
+          for(let k=0;k<=48;k++){
+            const u=k/48, angle=t*1.1+i*.785+u*2.8, radius=9+u*75;
+            const px=x*w+Math.cos(angle)*radius,py=y*h+Math.sin(angle)*radius*.7;
+            if(k===0)ctx.moveTo(px,py);else ctx.lineTo(px,py);
+          }
+          ctx.strokeStyle=colors[i%colors.length];ctx.shadowColor=ctx.strokeStyle;
+          ctx.shadowBlur=9;ctx.globalAlpha=.24;ctx.lineWidth=1.1;ctx.stroke();
+        }
+      }
     }
-    if(active&&!motion.matches){
-      for(let i=0;i<5;i++){ctx.beginPath();ctx.ellipse(x*w,y*h,22+i*13,12+i*8,t*.8+i*.5,0,Math.PI*1.5);ctx.strokeStyle=colors[i];ctx.globalAlpha=.38-i*.05;ctx.lineWidth=1.5;ctx.stroke();}
-    }
-    ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';
-    const shade=ctx.createLinearGradient(0,h*.45,0,h);shade.addColorStop(0,'transparent');shade.addColorStop(1,'#0e0e12');ctx.fillStyle=shade;ctx.fillRect(0,0,w,h);
+    ctx.shadowBlur=0;ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';
     if(!motion.matches&&!document.hidden)frame=requestAnimationFrame(draw);
   }
   function refresh(){cancelAnimationFrame(frame);frame=0;if(mode==='multiverse'){resize();draw(performance.now());}}
