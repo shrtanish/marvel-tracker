@@ -48,6 +48,10 @@ button { cursor: pointer; }
 .doom-units div { display: flex; flex-direction: column; align-items: center; min-width: 44px; }
 .doom-units b { color: #fff; font-size: 26px; font-weight: 600; letter-spacing: 2px; font-variant-numeric: tabular-nums; }
 .doom-units span { color: #fff; font-size: 7px; font-weight: 700; letter-spacing: .9px; margin-top: 4px; }
+.doom-units b .clock-digit {
+  display: inline-block; color: inherit; font: inherit; letter-spacing: inherit;
+  margin: 0; transform-origin: center center; backface-visibility: hidden;
+}
 .doom-units i { color: #fff; font-size: 22px; font-weight: 600; font-style: normal; line-height: 26px; }
 .doom.live .doom-units { display: none; }
 .doom.live .doom-title { margin: 9px 0; font-size: 13px; }
