@@ -461,7 +461,7 @@ html[data-mt-cursor]:not([data-mt-cursor="default"]) :disabled { cursor:not-allo
 .intro-scroll { color:#fff; text-decoration:none; display:inline-block; text-shadow:0 2px 8px #000; }
 #progressTracker { scroll-margin-top:calc(var(--header-h) + 16px); }
 #multiverseCanvas { display:none; position:absolute; inset:var(--header-h) 0 0; width:100%; height:calc(100% - var(--header-h)); z-index:0; pointer-events:none; }
-html[data-mt-background="multiverse"] #bgLogo::before { background:radial-gradient(ellipse at 55% 42%,#e5b86a 0%,#655339 13%,#173b43 36%,#0e0e12 78%); }
+html[data-mt-background="multiverse"] #bgLogo::before { background:linear-gradient(to bottom, transparent 65%, var(--bg) 100%), url("../multiverse.webp") center center / cover no-repeat; }
 html[data-mt-background="multiverse"] #multiverseCanvas { display:block; }
 @media(max-width:820px) { #backgroundMenu > summary { width:30px;height:30px; } }
 @media(max-width:420px) { #backgroundMenu > summary { width:26px;height:28px; } .top .brand { letter-spacing:0; } .top .hright { gap:3px; } }
