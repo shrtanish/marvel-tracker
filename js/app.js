@@ -434,7 +434,31 @@
     let s = Math.floor((DOOMSDAY - a) / 1000);
     const d = Math.floor(s / 86400); s %= 86400;
     const h = Math.floor(s / 3600); s %= 3600;
-    const set = (id, v) => { $('#' + id).textContent = String(v).padStart(2, '0'); };
+    const set = (id, v) => {
+      const el = $('#' + id), value = String(v).padStart(2, '0');
+      if (el.dataset.clockValue === undefined || el.children.length !== value.length) {
+        el.replaceChildren(...Array.from(value, digit => {
+          const span = document.createElement('span');
+          span.className = 'clock-digit';
+          span.textContent = digit;
+          return span;
+        }));
+      } else {
+        Array.from(value).forEach((digit, index) => {
+          const span = el.children[index];
+          if (span.textContent === digit) return;
+          span.textContent = digit;
+          if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && span.animate) {
+            span.getAnimations().forEach(animation => animation.cancel());
+            span.animate([
+              { transform: 'perspective(120px) rotateX(-85deg)', opacity: .35 },
+              { transform: 'perspective(120px) rotateX(0deg)', opacity: 1 }
+            ], { duration: 340, easing: 'cubic-bezier(.2,.7,.3,1)' });
+          }
+        });
+      }
+      el.dataset.clockValue = value;
+    };
     set('cdMonths', m); set('cdDays', d); set('cdHours', h); set('cdMinutes', Math.floor(s / 60)); set('cdSeconds', s % 60);
   }
 
